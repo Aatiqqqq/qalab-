@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QALB FOOD FROM HEART</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{color:white;background:#000}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover no-repeat;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;position:relative;padding:20px;
+}
+.hero::after{
+  content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.65);
+}
+.hero-content{position:relative;z-index:1}
+.hero h1{font-size:2.5rem}
+.hero p{margin-top:10px;font-size:0.95rem}
+
+nav{
+  position:absolute;top:0;width:100%;
+  display:flex;justify-content:center;gap:20px;padding:15px;z-index:2;
+  flex-wrap:wrap;
+}
+nav a{color:white;text-decoration:none;cursor:pointer;font-size:0.9rem}
+
+.btn{
+  margin-top:20px;padding:12px 25px;background:#dc2626;
+  border-radius:30px;cursor:pointer;font-weight:600;font-size:0.9rem
+}
+
+.swiggy-btn{
+  margin-top:15px;padding:12px 25px;background:#fc8019;
+  border-radius:30px;cursor:pointer;font-weight:600;font-size:0.9rem;
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:white;
+}
+
+.swiggy-btn img{width:20px}
+
+/* MODAL */
+.modal{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;justify-content:center;align-items:center;z-index:1000;
+  padding:10px;
+}
+.modal-content{
+  background:#111827;padding:20px;border-radius:15px;
+  width:100%;max-width:1000px;max-height:90vh;overflow:auto;
+}
+.close{float:right;cursor:pointer;font-size:20px}
+
+.menu{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;margin-top:15px;
+}
+.card{background:#1f2937;border-radius:10px;overflow:hidden}
+.card img{width:100%;height:140px;object-fit:cover}
+.card-content{padding:10px}
+.card-content h3{font-size:0.95rem}
+.price{color:#f87171;font-weight:bold;font-size:0.9rem}
+
+.contact{
+  padding:40px 15px;text-align:center;background:#020617;font-size:0.95rem
+}
+
+footer{
+  background:#000;text-align:center;padding:15px;font-size:0.8rem;opacity:.8
+}
+
+@media(min-width:768px){
+  .hero h1{font-size:3.5rem}
+  .hero p{font-size:1.1rem}
+  .btn,.swiggy-btn{font-size:1rem}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+<nav>
+<a onclick="openMenu()">Menu</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero-content">
+<h1>QALB FOOD FROM HEART</h1>
+<p>Food that truly comes from the heart ❤️</p>
+<p>Mehjoor Nagar, Natipora Road, Srinagar - 190015</p>
+
+<div class="btn" onclick="openMenu()">Explore Menu</div>
+
+<a class="swiggy-btn" href="https://www.swiggy.com/city/srinagar/qalb-food-from-the-heart-rajbagh-rest1293445" target="_blank">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Swiggy_logo.png"> Order on Swiggy
+</a>
+
+</div>
+</div>
+
+<!-- MENU -->
+<div class="modal" id="menuModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeMenu()">✖</span>
+    <h2 style="text-align:center;margin-bottom:15px">Our Menu</h2>
+
+    <div class="menu">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1604908176997-4313a38c6b1b">
+        <div class="card-content">
+          <h3>Steam Momos</h3>
+          <p class="price">₹120</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1625944525533-473f1d6eaa0c">
+        <div class="card-content">
+          <h3>Fried Momos</h3>
+          <p class="price">₹120</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398">
+        <div class="card-content">
+          <h3>Chicken Biryani</h3>
+          <p class="price">Half ₹120</p>
+          <p class="price">Full ₹180</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1601924582975-7aa6a1b6c0d3">
+        <div class="card-content">
+          <h3>Chicken Blast Pizza</h3>
+          <p class="price">Small ₹250</p>
+          <p class="price">Medium ₹320</p>
+          <p class="price">Large ₹500</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1617196034183-421b4917c92d">
+        <div class="card-content">
+          <h3>Chicken Roll</h3>
+          <p class="price">₹120</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1604909053193-6f6d3d3c7c2d">
+        <div class="card-content">
+          <h3>Wazwan (On Order)</h3>
+          <p class="price">Custom Pricing</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<section id="contact" class="contact">
+<h2>Contact Us</h2>
+<p>📞 7006130696</p>
+<p>📧 qalbfood@gmail.com</p>
+<p>🚚 Home delivery available. Contact on given number.</p>
+</section>
+
+<footer>
+<p>© 2026 QALB FOOD FROM HEART | Developed by Aatiq</p>
+</footer>
+
+<script>
+function openMenu(){document.getElementById('menuModal').style.display='flex'}
+function closeMenu(){document.getElementById('menuModal').style.display='none'}
+</script>
+
+</body>
+</html>
